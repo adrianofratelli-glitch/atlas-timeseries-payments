@@ -14,6 +14,8 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "pymongo"  # teto declarado no manifesto
+        versions: [">=5"]
   - package-ecosystem: pip
     directory: "/data-generator"
     versioning-strategy: increase-if-necessary
@@ -27,6 +29,8 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "pymongo"  # teto declarado no manifesto
+        versions: [">=5"]
   - package-ecosystem: npm
     directory: "/frontend"
     versioning-strategy: increase-if-necessary
