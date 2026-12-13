@@ -141,7 +141,7 @@ class IngestaoHostil(unittest.TestCase):
                 self.d.ts.insert_many([{**_docs(1, self.agora)[0], "ts": ts}])
 
     def test_metafield_hostil_e_guardado_como_dado(self):
-        hostil = {"canal": {"$gt": ""}, "provedor": "x‮​😀", "uf": "$where"}
+        hostil = {"canal": {"$gt": ""}, "provedor": "x\u202e\u200b😀", "uf": "$where"}
         try:
             self.d.ts.insert_one({"ts": self.agora, "meta": hostil, "valor": 1.0})
         except (OperationFailure, BulkWriteError):

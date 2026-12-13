@@ -130,7 +130,7 @@ class JanelasHostis(unittest.TestCase):
 
 class EntradasGigantesEUnicode(unittest.TestCase):
     def test_conta_gigante_e_unicode(self):
-        for conta in ("C" * 8000, "‮C000000001​", "😀💳", "C000000001\x00"):
+        for conta in ("C" * 8000, "\u202eC000000001\u200b", "😀💳", "C000000001\x00"):
             with self.subTest(conta=conta[:12]):
                 status, body = call("/api/velocity/" + urllib.parse.quote(conta))
                 self.assertIn(status, (200, 404, 414), body)
