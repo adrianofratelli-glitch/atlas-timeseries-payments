@@ -30,9 +30,13 @@ de conta rodando dentro do orçamento de uma autorização.
                                                               └────────────────────────┘
 ```
 
-**Nenhuma rota em `backend/main.py` importa `pymongo`; nenhum módulo em
+**Rotas em `backend/main.py` não montam agregação; nenhum módulo em
 `backend/app/db/` importa `fastapi`.** `main.py` (arquivo único) expõe
-HTTP e traduz erro de domínio em status code; toda query mora em `backend/app/db/`.
+HTTP e traduz erro em status code (importa só exceções de `pymongo.errors` para isso);
+toda agregação mora em `backend/app/db/`. As exceções são leituras triviais: `/health`
+(`ping`, `list_collection_names` em cache de 30 s, contagem lida de `dataset_info`, com
+`estimated_document_count()` só como fallback quando `dataset_info` não tem `events`) e
+`/api/alerts` (`find` em `incident_alerts` com `maxTimeMS`).
 Essa simetria é o que permite `queries/bench.py` reusar os pipelines de produção
 para medir performance sem subir o framework web inteiro.
 
@@ -194,3 +198,14 @@ trata como único e recusa `upsert` (medido em `queries/feature_probes.py`). Rec
 interrompida é retomada com `--resume` a partir do checkpoint diário em
 `dataset_info` (`days_done`, `day_events`, janela planejada): dias confirmados são
 pulados e o dia parcial é apagado e regravado.
+
+### Pelo portal do portfólio
+
+O caminho normal é o portal (`povs` no terminal, depois o botão da PoV); `start.sh` é o launcher dele e
+cumpre o contrato do orquestrador: fica em primeiro plano; no SIGTERM derruba a árvore inteira (o
+`npm run preview` gera um neto vite que seguraria a 5400); arma o trap antes de subir qualquer coisa;
+espera até 10 s por porta ainda fechando da ativação anterior; serviços com `cwd` dentro do repo (é
+assim que o orquestrador reconhece o que é seu). Por isso a PoV **não** fica com
+`availability: in_progress` no `povs.json` (o orquestrador recusa ativar nesse estado). Rodar
+`./start.sh` à mão funciona, mas a política `single-active` (por `cwd`) pode encerrar os processos ao
+ativar outra PoV.

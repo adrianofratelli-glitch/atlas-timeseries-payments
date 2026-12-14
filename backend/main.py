@@ -1,7 +1,7 @@
 """API do PoV. Só expõe HTTP e traduz exceção em status.
 
-Nenhuma rota importa pymongo: toda consulta vive em app/db/. É o que permite trocar
-driver ou versão sem tocar em rota.
+Agregações vivem em app/db/; aqui só se importa pymongo.errors (para traduzir
+exceção em status) e /health e /api/alerts fazem leituras simples.
 """
 from __future__ import annotations
 
