@@ -45,11 +45,6 @@ VARIANTES = {
 }
 
 
-def _chave_serie(doc):
-    m = doc["meta"]
-    return (m["canal"], m["provedor"], m["produto"], m["uf"], doc["ts"])
-
-
 def ensure_collection(d, nome: str, variante: str, flat: bool, drop: bool,
                       meta_conta: bool = False):
     if drop and nome in d.list_collection_names():

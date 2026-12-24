@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import os
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 import numpy as np
 from dotenv import load_dotenv
@@ -164,8 +164,3 @@ def latencia(rng: np.random.Generator, canal: str, n: int, fator: float = 1.0) -
 
 def utc_midnight(d: datetime) -> datetime:
     return d.replace(hour=0, minute=0, second=0, microsecond=0, tzinfo=timezone.utc)
-
-
-def slots(dia: datetime, passo_segundos: int) -> list[datetime]:
-    n = 86400 // passo_segundos
-    return [dia + timedelta(seconds=passo_segundos * i) for i in range(n)]

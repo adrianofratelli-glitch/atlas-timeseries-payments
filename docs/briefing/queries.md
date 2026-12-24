@@ -26,7 +26,7 @@ sensível — tudo é sintético.
 
 ### `payment_events` (histórico)
 
-Arquivo: `data-generator/generate_events.py:53-67`
+Arquivo: `data-generator/generate_events.py:48-62`
 
 ```python
 def ensure_collection(d, nome, variante, flat, drop, meta_conta=False):
